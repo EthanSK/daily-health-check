@@ -75,7 +75,9 @@ def observe(item, base):
     pattern = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)"
     if not isinstance(stamp, str) or not re.fullmatch(pattern, stamp):
         raise ValueError
-    return datetime.fromisoformat(stamp.replace("Z", "+00:00")), receipt["result"]
+    # Convert while reading so an out-of-range offset affects only this job.
+    finished = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return finished, receipt["result"]
 
 
 def assess(item, value, now):

@@ -85,6 +85,7 @@ class CheckTest(unittest.TestCase):
             ((self.now - timedelta(days=7)).isoformat(), "stale"),
             (self.now.isoformat().replace("+00:00", "Z"), "ok"),
             (self.now.replace(tzinfo=None).isoformat(), "unknown"),
+            ("0001-01-01T00:00:00+10:00", "unknown"),
             ("invalid", "unknown"),
         ]:
             self.record["finished_at"] = stamp

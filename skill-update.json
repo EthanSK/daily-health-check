@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/EthanSK/daily-health-check",
+  "branch": "main",
+  "path": ".",
+  "distribution": "git-or-copy"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Daily Health Check"
+  short_description: "Check backups, disk space and missed jobs"
+  default_prompt: "Use $daily-health-check to review the checks I’ve chosen, show what finished and flag missing evidence. Leave everything unchanged."
